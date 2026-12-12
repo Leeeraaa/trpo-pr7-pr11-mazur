@@ -1,0 +1,5 @@
+<?php
+spl_autoload_register(static function(string $class):void{$prefix='App\\';if(strncmp($class,$prefix,strlen($prefix))!==0)return;$file=__DIR__.'/../src/'.str_replace('\\','/',substr($class,strlen($prefix))).'.php';if(is_file($file))require $file;});
+function e(string $s):string{return htmlspecialchars($s,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');}
+function render(string $view,array $data=[]):void{extract($data,EXTR_SKIP);ob_start();require __DIR__.'/../views/'.$view.'.php';$content=ob_get_clean();require __DIR__.'/../views/layout.php';}
+$path=parse_url($_SERVER['REQUEST_URI']??'/',PHP_URL_PATH)?:'/';if($path!=='/'&&is_file(__DIR__.$path))return false;$router=new App\Core\Router();$route=$router->dispatch($path);if(($route['action']??'')!==''){$repo=new App\Repository\ProductRepository(__DIR__.'/../data/products.json',__DIR__.'/../data/categories.json');$controller=new App\Controller\CatalogController($repo);$result=$route['action']==='product'?$controller->show($route['id']):$controller->index();}else{$result=$route;}render($result['view'],$result['data']??[]);

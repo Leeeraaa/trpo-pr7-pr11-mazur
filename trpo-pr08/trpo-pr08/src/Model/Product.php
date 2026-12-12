@@ -1,0 +1,3 @@
+<?php
+namespace App\Model;
+final class Product { public function __construct(private int $id,private string $name,private float $price,private Category $category,private int $stock){if($id<1||$name===''||$price<0||$stock<0)throw new \InvalidArgumentException('Некорректные данные товара.');} public function id():int{return $this->id;} public function name():string{return $this->name;} public function price():float{return $this->price;} public function category():Category{return $this->category;} public function stock():int{return $this->stock;} public function priceText():string{return number_format($this->price,0,',',' ').' ₽';} }

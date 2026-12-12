@@ -1,0 +1,1 @@
+<section class="page"><p class="eyebrow"><?= e($product->category()->name()) ?></p><h1><?= e($product->name()) ?></h1><p class="price"><?= e($product->priceText()) ?></p><p>Остаток: <?= $product->stock() ?></p><a class="button" href="/catalog">Вернуться в каталог</a></section>

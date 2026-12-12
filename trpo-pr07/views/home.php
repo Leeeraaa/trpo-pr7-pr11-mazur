@@ -1,0 +1,1 @@
+<section class="hero"><p class="eyebrow">Веб-магазин</p><h1><?= e($store_name) ?></h1><p class="lead"><?= e($tagline) ?></p><ul class="benefits"><?php foreach($benefits as $benefit): ?><li><?= e($benefit) ?></li><?php endforeach; ?></ul><a class="button" href="/catalog">Перейти в каталог</a></section>

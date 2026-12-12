@@ -1,0 +1,4 @@
+<?php
+namespace App\Repository;
+use App\Model\Category; use App\Model\Product;
+final class ProductRepository { public function __construct(private string $productPath,private string $categoryPath){} public function categories():array{$rows=json_decode((string)file_get_contents($this->categoryPath),true,512,JSON_THROW_ON_ERROR);return array_map(fn($r)=>new Category((int)$r['id'],(string)$r['name']),$rows);} public function all():array{$categories=[];foreach($this->categories() as $c)$categories[$c->id()]=$c;$rows=json_decode((string)file_get_contents($this->productPath),true,512,JSON_THROW_ON_ERROR);$out=[];foreach($rows as $r){$c=$categories[(int)$r['category_id']]??null;if($c)$out[]=new Product((int)$r['id'],(string)$r['name'],(float)$r['price'],$c,(int)$r['stock']);}return $out;} public function find(int $id):?Product{foreach($this->all() as $p)if($p->id()===$id)return $p;return null;} }

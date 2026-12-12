@@ -1,0 +1,1 @@
+<section class="hero"><p class="eyebrow">MVC-магазин</p><h1>Каталог учебных товаров</h1><p>Данные проходят через repository и модели, прежде чем попасть в представление.</p><a class="button" href="/catalog">Открыть каталог</a></section>

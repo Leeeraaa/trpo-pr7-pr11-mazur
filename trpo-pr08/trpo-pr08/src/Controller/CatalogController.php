@@ -1,0 +1,4 @@
+<?php
+namespace App\Controller;
+use App\Repository\ProductRepository;
+final class CatalogController { public function __construct(private ProductRepository $products){} public function index():array{$all=$this->products->all();$categories=$this->products->categories();$cat=isset($_GET['category'])?filter_var($_GET['category'],FILTER_VALIDATE_INT):null;$sort=$_GET['sort']??'name';$items=array_values(array_filter($all,fn($p)=>$cat===false||$cat===null||$p->category()->id()===$cat));usort($items,fn($a,$b)=>$sort==='price'?$a->price()<=>$b->price():strnatcasecmp($a->name(),$b->name()));return ['view'=>'catalog','data'=>compact('items','categories','cat','sort')];} public function show(int $id):array{$product=$this->products->find($id);if(!$product){http_response_code(404);return ['view'=>'404','data'=>[]];}return ['view'=>'product','data'=>compact('product')];} }
